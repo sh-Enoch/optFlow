@@ -54,12 +54,11 @@ graph TD
     F -->|8. Update Status: completed| D
     H -->|9. Edge Cache Delivery| I
     I -->|10. Sub-100ms Delivery| A
-
+```
 
 ---
 
 ## Technical Stack
-
 
 Frontend: Next.js (TypeScript), Tailwind CSS, Lucide React, Recharts (Dynamic Latency/Compression Metrics)
 
@@ -75,24 +74,23 @@ CI/CD: GitHub Actions
 
 ## Core Features & Capabilities
 
-
 1. Multi-Channel Ingestion
-Creator Dashboard: An interactive web portal supporting multi-file drag-and-drop batch actions, live status indicators, and side-by-side interactive compression quality checks.
+   Creator Dashboard: An interactive web portal supporting multi-file drag-and-drop batch actions, live status indicators, and side-by-side interactive compression quality checks.
 
 Developer REST API: Token-authorized endpoints secured via API Key rotation middleware (X-API-Key) allowing headless pipeline integration.
 
 2. High-Throughput Media Engine
-Non-Blocking Operations: Implements 202 Accepted ingestion semantics, offloading heavy calculations to isolated background consumer processes.
+   Non-Blocking Operations: Implements 202 Accepted ingestion semantics, offloading heavy calculations to isolated background consumer processes.
 
 Format Evolution: Automatically compiles raw matrices into highly optimized .webp and .avif encodings with dynamic downscaling boundaries.
 
 3. Edge Topography & Delivery
-Static Assets Isolation: Abstracted file system dependencies decoupled from application runtime blocks utilizing isolated bucket tiers.
+   Static Assets Isolation: Abstracted file system dependencies decoupled from application runtime blocks utilizing isolated bucket tiers.
 
 Sub-100ms Ingress/Egress: Leverages globally synchronized HTTP(S) Edge Balancing and caching profiles to drastically truncate Time-to-First-Byte (TTFB).
 
 4. B2B Tier Guardrails (Monetization Vectors)
-Includes embedded token buckets enforcing request frequency caps (Rate-Limiting).
+   Includes embedded token buckets enforcing request frequency caps (Rate-Limiting).
 
 Real-time metadata byte tracking monitoring cumulative tenant egress margins to flag explicit usage thresholds (e.g., Free 2GB tier bounds).
 
@@ -130,6 +128,7 @@ Client Interface Workspace: http://localhost:3000/
 ---
 
 ## Infrastructure Deployment (GitOps Production)
+
 The live application profile maps exactly to code components declared inside the terraform/ directory.
 
 Bash
@@ -146,4 +145,3 @@ Compiles targeted, decoupled, multi-tier OCI images.
 Signs and registers targets securely within the Google Artifact Registry.
 
 Signals rolling structural environment upgrades directly to Google Cloud Run instances.
-```
