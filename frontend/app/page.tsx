@@ -36,7 +36,7 @@ function LandingPage() {
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
-            href="/signup"
+            href="/register"
             className="w-full sm:w-auto px-8 py-4 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-all hover:scale-105 font-medium shadow-lg"
           >
             Sign up for free
