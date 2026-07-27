@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { FcFlashAuto } from "react-icons/fc";
+import { Sparkles } from "lucide-react";
 
 function LandingPage() {
   return (
@@ -13,7 +13,7 @@ function LandingPage() {
         {/* Logo */}
         <div className="flex items-center justify-center gap-3 mb-12">
           <div className="w-12 h-12 bg-white rounded-xl shadow-md border border-gray-100 flex items-center justify-center">
-            <FcFlashAuto size={28} />
+            <Sparkles size={28} className="text-amber-500" />
           </div>
           <span className="text-3xl font-bold text-gray-900 tracking-tight">
             OptiFlow
@@ -50,7 +50,7 @@ function LandingPage() {
         </div>
 
         <p className="text-sm text-gray-500 mt-8">
-          We value your optimization needs, let's us make your images faster and
+          We value your optimization needs, let us make your images faster and
           more efficient. No credit card required.
         </p>
       </div>

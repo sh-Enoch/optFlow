@@ -10,8 +10,16 @@ export async function proxyToBackend(
   const url = `${DJANGO_URL}/api/v1/${path}`;
   const method = options.method || request.method;
 
-  //   const headers = new Headers();
+  const authHeader = request.headers.get("authorization");
+  const accessToken = authHeader?.startsWith("Bearer ")
+    ? authHeader.slice(7)
+    : null;
+
   const headers = new Headers();
+
+  if (accessToken) {
+    headers.set("Authorization", `Bearer ${accessToken}`);
+  }
 
   request.headers.forEach((value, key) => {
     // Skip headers you don't want to forward

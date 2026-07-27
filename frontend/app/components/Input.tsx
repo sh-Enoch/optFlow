@@ -29,7 +29,7 @@ export function Input({
 }: InputProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700">
+      <label htmlFor={id} className="block text-base font-medium text-gray-700">
         {label}
       </label>
       <div className="relative">
@@ -44,7 +44,7 @@ export function Input({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className={`w-full rounded-lg border pl-10 pr-3 py-2.5 text-sm outline-none transition-all focus:ring-2 ${
+          className={`w-full rounded-lg border pl-10 pr-3 py-2.5 text-base outline-none transition-all focus:ring-2 ${
             error
               ? "border-red-300 focus:border-red-500 focus:ring-red-200"
               : "border-gray-300 focus:border-primary-500 focus:ring-primary-200"
@@ -54,7 +54,7 @@ export function Input({
         />
       </div>
       {error && (
-        <p className="text-sm text-red-600 animate-in fade-in slide-in-from-top-1 duration-200">
+        <p className="text-base text-red-600 animate-in fade-in slide-in-from-top-1 duration-200">
           {error}
         </p>
       )}

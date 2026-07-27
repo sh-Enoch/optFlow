@@ -1,6 +1,6 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from .views import RegisterTenantView
+from .views import RegisterTenantView, CurrentUserView
 
 urlpatterns = [
     # 1. Handled by SimpleJWT internally (Login + Refresh Operations)
@@ -9,4 +9,6 @@ urlpatterns = [
     
     # 2. Handled by our custom accounts code (Onboarding Operations)
     path('register/', RegisterTenantView.as_view(), name='tenant_register'),
+    path('me/', CurrentUserView.as_view(), name='me'),
+
 ]

@@ -30,7 +30,7 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variant_styles: Record<button_variant, string> = {
   primary:
-    "bg-blue-600 text-white hover:bg-bluw-700 active:bg-blue-800 focus-visible:ring-blue-300",
+    "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 focus-visible:ring-blue-300",
   secondary:
     "bg-gray-100 text-gray-900 hover:bg-gray-200 active:bg-gray-300 focus-visible:ring-gray-300",
   outline:
@@ -38,9 +38,9 @@ const variant_styles: Record<button_variant, string> = {
 };
 
 const size_styles: Record<button_size, string> = {
-  sm: "px-3 py-1.5 text-sm gap-1.5",
-  md: "px-4 py-2 text-sm gap-2",
-  lg: "px-6 py-3 text-base gap-2.5",
+  sm: "px-3 py-1.5 text-base gap-1.5",
+  md: "px-4 py-2 text-base gap-2",
+  lg: "px-6 py-3 text-lg gap-2.5",
 };
 
 function Button(props: ButtonProps) {
@@ -53,7 +53,6 @@ function Button(props: ButtonProps) {
     full_width = false,
     className = "",
     children,
-    ...rest
   } = props;
 
   const shared_styles = `
@@ -92,11 +91,12 @@ function Button(props: ButtonProps) {
   }
 
   const { disabled, ...button_props } = props as ButtonAsButton;
+  const isDisabled = Boolean(disabled || is_loading);
 
   return (
     <button
       className={shared_styles}
-      disabled={disabled || is_loading}
+      disabled={isDisabled}
       {...button_props}
     >
       {content}

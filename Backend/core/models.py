@@ -12,7 +12,7 @@ class MediaAssets(models.Model):
     STATE_OPTIONS = [
         ('QUEUED', 'Queued for processing'),
         ('PROCESSING', 'Optimizing asset...'),
-        ('COMPLETE', 'Asset optimized and Live'),
+        ('COMPLETED', 'Asset optimized and Live'),
         ('FAILED', 'Asset failed to process'),
     ]
 

@@ -2,6 +2,8 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/AuthContext";
 import Button from "@/app/components/Button";
 import { Input } from "@/app/components/Input";
 import { PasswordStrength } from "@/app/components/auth/PasswordStrength";
@@ -15,6 +17,9 @@ import {
 } from "lucide-react";
 
 function RegisterPage() {
+  const router = useRouter();
+  const { register } = useAuth()!;
+
   // ─── State ─────────────────────────────────────────────────────────────
   const [formData, setFormData] = useState({
     email: "",
@@ -61,25 +66,9 @@ function RegisterPage() {
     setError(null);
 
     try {
-      // Your registration logic here
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-        }),
-      });
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || "Registration failed");
-      }
-
-      // Show success state
+      await register(formData.email, formData.password);
       setIsSuccess(true);
+      router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
     } finally {
